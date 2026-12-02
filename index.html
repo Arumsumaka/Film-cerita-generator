@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cinematic Story Generator — Dashboard</title>
+<style>
+:root{--bg:#0b1020;--panel:#121a2d;--panel2:#18233a;--line:#293650;--text:#eef3ff;--muted:#9aa8c2;--accent:#e6a84b;--accent2:#f3c878;--green:#6dd6a2}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#1b2943 0,transparent 42%),var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+.wrap{max-width:900px;margin:auto;padding:34px 20px 60px}.top{display:flex;align-items:center;gap:12px;margin-bottom:28px}.mark{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#f1c16e,#b8752b);display:grid;place-items:center;color:#172033;font-size:21px;font-weight:900}.brand{font-weight:750;letter-spacing:.2px}.subbrand{color:var(--muted);font-size:12px}
+.hero{padding:30px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(120deg,rgba(27,42,67,.95),rgba(18,26,45,.95)),url('');position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:240px;height:240px;border:1px solid #ffffff12;border-radius:50%;right:-70px;top:-100px;box-shadow:0 0 0 28px #ffffff08,0 0 0 58px #ffffff05}.eyebrow{color:var(--accent2);font-size:11px;font-weight:800;letter-spacing:1.7px;text-transform:uppercase}.hero h1{font-size:clamp(27px,5vw,40px);line-height:1.1;margin:10px 0}.hero p{color:#b7c3d9;max-width:600px;margin:0}
+.status{display:inline-flex;align-items:center;gap:8px;margin-top:20px;padding:7px 11px;border:1px solid #3b5d51;background:#142b2a;border-radius:30px;color:#a6e6c8;font-size:12px}.dot{width:7px;height:7px;background:var(--green);border-radius:50%}
+.card{margin-top:22px;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:25px}.cardhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}.cardhead h2{font-size:18px;margin:0}.step{font-size:11px;color:var(--muted);border:1px solid var(--line);padding:5px 9px;border-radius:20px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.field.full{grid-column:1/-1}label{display:block;font-size:13px;font-weight:650;margin-bottom:8px;color:#dce5f6}.hint{font-size:11px;color:var(--muted);margin-top:6px}input,select{width:100%;height:48px;border:1px solid #34425e;background:#0e1628;color:var(--text);border-radius:11px;padding:0 13px;font:inherit;outline:none}input:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 3px #e6a84b1c}
+.actions{display:flex;gap:12px;align-items:center;margin-top:23px;flex-wrap:wrap}.btn{border:0;border-radius:11px;padding:13px 19px;font-weight:750;font-size:14px;cursor:pointer}.primary{background:linear-gradient(135deg,var(--accent2),var(--accent));color:#1c2433;box-shadow:0 7px 20px #d18d3330}.secondary{background:#202d45;color:#dce6f8;border:1px solid #34425e}.btn:hover{filter:brightness(1.08)}.note{color:var(--muted);font-size:12px}
+.output{display:none;margin-top:22px}.output textarea{width:100%;min-height:250px;background:#0b1323;color:#dce6f8;border:1px solid var(--line);border-radius:12px;padding:14px;font:12px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;resize:vertical}.output h3{font-size:16px;margin:0 0 12px}.foot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:#71809b;font-size:11px;margin-top:22px}
+@media(max-width:620px){.wrap{padding:20px 14px 40px}.hero{padding:23px}.card{padding:19px}.grid{grid-template-columns:1fr}.field.full{grid-column:auto}.cardhead{align-items:flex-start}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><div class="mark">C</div><div><div class="brand">CINEMATIC STORY GENERATOR</div><div class="subbrand">REFERENCE DNA • FACT-BASED STORYTELLING</div></div></header>
+  <section class="hero">
+    <div class="eyebrow">AI video production workspace</div>
+    <h1>Ubah topik menjadi<br>film cerita sinematik.</h1>
+    <p>Tentukan topik dan format video. Generator akan menyiapkan prompt produksi untuk Claude dengan DNA visual sinematik dari video referensi.</p>
+    <div class="status"><span class="dot"></span> DNA visual referensi tertanam</div>
+  </section>
+  <section class="card">
+    <div class="cardhead"><h2>Pengaturan video</h2><span class="step">01 / BRIEF</span></div>
+    <div class="grid">
+      <div class="field full"><label for="topic">Judul / Topik cerita</label><input id="topic" placeholder="Contoh: Pertempuran Stalingrad" value="Pertempuran Stalingrad"><div class="hint">Bisa berupa peristiwa sejarah, tokoh, tragedi, ekspedisi, atau kisah nyata lainnya.</div></div>
+      <div class="field"><label for="lang">Bahasa voice-over</label><select id="lang"><option>Bahasa Indonesia</option><option>English</option><option>日本語</option><option>Español</option><option>العربية</option></select></div>
+      <div class="field"><label for="ratio">Rasio aspek</label><select id="ratio"><option value="16:9">16:9 — YouTube</option><option value="9:16">9:16 — Shorts / Reels</option><option value="1:1">1:1 — Square</option><option value="4:5">4:5 — Portrait</option></select></div>
+      <div class="field"><label for="duration">Durasi video</label><select id="duration"><option value="60">1 menit</option><option value="180">3 menit</option><option value="300" selected>5 menit</option><option value="600">10 menit</option><option value="900">15 menit</option><option value="custom">Durasi khusus…</option></select></div>
+      <div class="field" id="customWrap" style="display:none"><label for="custom">Durasi khusus (detik)</label><input id="custom" type="number" min="5" max="1800" value="420"></div>
+    </div>
+    <div class="actions"><button class="btn primary" onclick="generate()">✦ Generate Prompt</button><span class="note">Prompt siap disalin ke Claude AI</span></div>
+  </section>
+  <section class="card output" id="output">
+    <div class="cardhead"><h2>Prompt siap digunakan</h2><span class="step">02 / OUTPUT</span></div>
+    <textarea id="prompt" readonly></textarea>
+    <div class="actions"><button class="btn primary" onclick="copyPrompt()">Salin prompt</button><span class="note" id="copyState">Salin lalu tempel ke Claude AI.</span></div>
+  </section>
+  <div class="foot"><span>STANDALONE HTML • TANPA API</span><span>Dashboard contoh — DNA film referensi digunakan sebagai arahan visual, bukan sumber fakta cerita.</span></div>
+</div>
+<script>
+const duration=document.getElementById('duration'),customWrap=document.getElementById('customWrap');
+duration.addEventListener('change',()=>customWrap.style.display=duration.value==='custom'?'block':'none');
+function generate(){
+ const topic=document.getElementById('topic').value.trim();
+ if(!topic){alert('Isi judul atau topik cerita terlebih dahulu.');return}
+ const seconds=duration.value==='custom'?Number(document.getElementById('custom').value):Number(duration.value);
+ if(!Number.isFinite(seconds)||seconds<5||seconds>1800){alert('Durasi harus 5–1800 detik.');return}
+ const lang=document.getElementById('lang').value,ratio=document.getElementById('ratio').value;
+ const prompt=`Bertindak sebagai peneliti, penulis naskah dokumenter, sutradara, dan perancang prompt video.\n\nTOPIK: ${topic}\nBAHASA VO: ${lang}\nDURASI TOTAL: ${seconds} detik\nRASIO: ${ratio}\n\nATURAN FAKTA WAJIB:\n1. Teliti topik menggunakan sumber nyata yang dapat diverifikasi sebelum menulis cerita. Utamakan sumber primer, arsip, museum, jurnal, buku akademik, dan media tepercaya.\n2. Sertakan daftar sumber dan tautan yang benar-benar digunakan. Jangan mengarang sumber, kutipan, dialog, tokoh, tanggal, lokasi, atau kejadian.\n3. Bedakan fakta terverifikasi dari bagian yang masih diperdebatkan. Jika bukti tidak cukup, nyatakan keterbatasannya; jangan isi kekosongan dengan fiksi.\n4. VO harus mengikuti isi dan emosi kisah nyata, bukan dipaksakan ke gaya narasi tertentu.\n\nDNA VISUAL REFERENSI (ARAHAN GAYA, BUKAN SUMBER FAKTA):\nFilm CGI 3D sinematik semi-realistis; pencahayaan natural dan atmosfer dramatis; material, kendaraan, lingkungan, dan karakter bertekstur detail; palet warna bumi, hijau zaitun, cokelat, dan metal kusam bila sesuai konteks; variasi wide shot, medium shot, close-up, POV, serta interior; kamera bergerak dengan bobot fisik yang meyakinkan; asap, debu, kabut, dan ledakan hanya bila relevan dengan fakta cerita. Pertahankan konsistensi karakter, kostum, properti, lokasi, arah cahaya, dan geografi adegan. Jangan memaksakan tank atau latar Perang Dunia II jika topik tidak berkaitan.\n\nSTRUKTUR PRODUKSI:\n- Buat naskah VO lengkap terlebih dahulu, lalu storyboard kronologis dari awal sampai akhir.\n- Setiap scene maksimal 10 detik; hitung jumlah scene agar durasi total mendekati ${seconds} detik.\n- Setiap scene wajib berisi timestamp/durasi, VO, instruksi frame, IMAGE PROMPT, dan VIDEO PROMPT.\n- VO tiap scene harus merupakan potongan verbatim dari naskah VO lengkap.\n- Scene 1: buat image sebagai START FRAME.\n- Scene 2 dan seterusnya: gunakan frame terakhir video scene sebelumnya sebagai START FRAME; buat image prompt scene aktif sebagai END FRAME bila generator mendukungnya. Jika tidak mendukung end frame, gunakan frame sebelumnya sebagai image/reference input dan jelaskan transisi gerakannya.\n- Berikan instruksi praktis untuk Flow AI atau alat image-to-video sejenis; jangan mengklaim fitur yang tidak tersedia.\n- Maksimal 6 scene per jawaban. Jika masih ada scene, berhenti setelah enam scene dan tulis: “KELOMPOK SELESAI — ketik LANJUT untuk scene berikutnya”. Saat menerima LANJUT, lanjutkan scene berikutnya tanpa mengulang naskah lengkap atau scene sebelumnya.\n- Setelah seluruh scene selesai, baru berikan paket SEO dan daftar sumber final.\n\nMulai dengan riset dan ringkasan fakta utama beserta sumbernya. Setelah itu berikan naskah VO lengkap dan enam scene pertama.`;
+ document.getElementById('prompt').value=prompt;
+ document.getElementById('output').style.display='block';
+ document.getElementById('output').scrollIntoView({behavior:'smooth',block:'start'});
+}
+async function copyPrompt(){
+ const el=document.getElementById('prompt');
+ try{await navigator.clipboard.writeText(el.value);document.getElementById('copyState').textContent='Prompt berhasil disalin.'}
+ catch(e){el.select();document.execCommand('copy');document.getElementById('copyState').textContent='Prompt disalin.'}
+}
+</script>
+</body>
+</html>
