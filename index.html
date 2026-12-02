@@ -1,68 +1,391 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Cinematic Story Generator — Dashboard</title>
+<title>Cinematic Story Generator V8.0</title>
 <style>
-:root{--bg:#0b1020;--panel:#121a2d;--panel2:#18233a;--line:#293650;--text:#eef3ff;--muted:#9aa8c2;--accent:#e6a84b;--accent2:#f3c878;--green:#6dd6a2}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#1b2943 0,transparent 42%),var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
-.wrap{max-width:900px;margin:auto;padding:34px 20px 60px}.top{display:flex;align-items:center;gap:12px;margin-bottom:28px}.mark{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#f1c16e,#b8752b);display:grid;place-items:center;color:#172033;font-size:21px;font-weight:900}.brand{font-weight:750;letter-spacing:.2px}.subbrand{color:var(--muted);font-size:12px}
-.hero{padding:30px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(120deg,rgba(27,42,67,.95),rgba(18,26,45,.95)),url('');position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:240px;height:240px;border:1px solid #ffffff12;border-radius:50%;right:-70px;top:-100px;box-shadow:0 0 0 28px #ffffff08,0 0 0 58px #ffffff05}.eyebrow{color:var(--accent2);font-size:11px;font-weight:800;letter-spacing:1.7px;text-transform:uppercase}.hero h1{font-size:clamp(27px,5vw,40px);line-height:1.1;margin:10px 0}.hero p{color:#b7c3d9;max-width:600px;margin:0}
-.status{display:inline-flex;align-items:center;gap:8px;margin-top:20px;padding:7px 11px;border:1px solid #3b5d51;background:#142b2a;border-radius:30px;color:#a6e6c8;font-size:12px}.dot{width:7px;height:7px;background:var(--green);border-radius:50%}
-.card{margin-top:22px;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:25px}.cardhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}.cardhead h2{font-size:18px;margin:0}.step{font-size:11px;color:var(--muted);border:1px solid var(--line);padding:5px 9px;border-radius:20px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.field.full{grid-column:1/-1}label{display:block;font-size:13px;font-weight:650;margin-bottom:8px;color:#dce5f6}.hint{font-size:11px;color:var(--muted);margin-top:6px}input,select{width:100%;height:48px;border:1px solid #34425e;background:#0e1628;color:var(--text);border-radius:11px;padding:0 13px;font:inherit;outline:none}input:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 3px #e6a84b1c}
-.actions{display:flex;gap:12px;align-items:center;margin-top:23px;flex-wrap:wrap}.btn{border:0;border-radius:11px;padding:13px 19px;font-weight:750;font-size:14px;cursor:pointer}.primary{background:linear-gradient(135deg,var(--accent2),var(--accent));color:#1c2433;box-shadow:0 7px 20px #d18d3330}.secondary{background:#202d45;color:#dce6f8;border:1px solid #34425e}.btn:hover{filter:brightness(1.08)}.note{color:var(--muted);font-size:12px}
-.output{display:none;margin-top:22px}.output textarea{width:100%;min-height:250px;background:#0b1323;color:#dce6f8;border:1px solid var(--line);border-radius:12px;padding:14px;font:12px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;resize:vertical}.output h3{font-size:16px;margin:0 0 12px}.foot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:#71809b;font-size:11px;margin-top:22px}
-@media(max-width:620px){.wrap{padding:20px 14px 40px}.hero{padding:23px}.card{padding:19px}.grid{grid-template-columns:1fr}.field.full{grid-column:auto}.cardhead{align-items:flex-start}}
+:root {
+  --bg:#0b0d12;
+  --panel:#141923;
+  --panel2:#10151e;
+  --line:#293242;
+  --text:#eef2f8;
+  --muted:#9aa7b8;
+  --accent:#d9a441;
+  --accent2:#f0c66e;
+  --good:#8ec7a0;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:radial-gradient(ellipse at top,#1a2230 0,#0b0d12 58%);
+  color:var(--text);
+  font:15px/1.55 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+}
+main{max-width:900px;margin:0 auto;padding:32px 18px 60px}
+.brand{
+  font-size:12px;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--accent2);
+  font-weight:800;
+}
+h1{font-size:clamp(27px,5vw,42px);line-height:1.1;margin:10px 0 8px}
+.sub{color:var(--muted);margin:0 0 26px}
+.panel{
+  background:linear-gradient(145deg,var(--panel),var(--panel2));
+  border:1px solid var(--line);border-radius:18px;
+  padding:22px;margin:16px 0;
+  box-shadow:0 12px 40px #0004;
+}
+label{display:block;font-weight:650;margin:0 0 7px}
+.field{margin:0 0 17px}
+input,select{
+  width:100%;padding:13px 14px;
+  border:1px solid #354154;border-radius:10px;
+  background:#0b1018;color:var(--text);font:inherit;
+  outline:none;
+}
+input:focus,select:focus{border-color:var(--accent)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+button{
+  border:0;border-radius:10px;padding:12px 17px;
+  font:700 14px system-ui;cursor:pointer;
+  background:var(--accent);color:#17130b;
+}
+button:hover{background:var(--accent2)}
+button.secondary{
+  background:#263244;color:var(--text);
+  border:1px solid #3a4659;
+}
+.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.hint{color:var(--muted);font-size:13px;margin-top:8px}
+.preview{display:none}
+.preview textarea{
+  width:100%;min-height:330px;resize:vertical;
+  background:#090d13;color:#dce5f1;
+  border:1px solid var(--line);border-radius:12px;
+  padding:15px;font:13px/1.6 ui-monospace,Consolas,monospace;
+}
+.status{color:var(--good);font-size:13px;min-height:20px}
+.tag{
+  display:inline-block;border:1px solid #465166;
+  color:#bdc8d8;border-radius:30px;padding:4px 9px;
+  font-size:11px;margin:3px 4px 3px 0;
+}
+footer{color:#758195;font-size:12px;text-align:center;margin-top:25px}
+@media(max-width:620px){
+  main{padding:23px 13px 45px}
+  .grid{grid-template-columns:1fr}
+  .panel{padding:17px}
+}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header class="top"><div class="mark">C</div><div><div class="brand">CINEMATIC STORY GENERATOR</div><div class="subbrand">REFERENCE DNA • FACT-BASED STORYTELLING</div></div></header>
-  <section class="hero">
-    <div class="eyebrow">AI video production workspace</div>
-    <h1>Ubah topik menjadi<br>film cerita sinematik.</h1>
-    <p>Tentukan topik dan format video. Generator akan menyiapkan prompt produksi untuk Claude dengan DNA visual sinematik dari video referensi.</p>
-    <div class="status"><span class="dot"></span> DNA visual referensi tertanam</div>
-  </section>
-  <section class="card">
-    <div class="cardhead"><h2>Pengaturan video</h2><span class="step">01 / BRIEF</span></div>
-    <div class="grid">
-      <div class="field full"><label for="topic">Judul / Topik cerita</label><input id="topic" placeholder="Contoh: Pertempuran Stalingrad" value="Pertempuran Stalingrad"><div class="hint">Bisa berupa peristiwa sejarah, tokoh, tragedi, ekspedisi, atau kisah nyata lainnya.</div></div>
-      <div class="field"><label for="lang">Bahasa voice-over</label><select id="lang"><option>Bahasa Indonesia</option><option>English</option><option>日本語</option><option>Español</option><option>العربية</option></select></div>
-      <div class="field"><label for="ratio">Rasio aspek</label><select id="ratio"><option value="16:9">16:9 — YouTube</option><option value="9:16">9:16 — Shorts / Reels</option><option value="1:1">1:1 — Square</option><option value="4:5">4:5 — Portrait</option></select></div>
-      <div class="field"><label for="duration">Durasi video</label><select id="duration"><option value="60">1 menit</option><option value="180">3 menit</option><option value="300" selected>5 menit</option><option value="600">10 menit</option><option value="900">15 menit</option><option value="custom">Durasi khusus…</option></select></div>
-      <div class="field" id="customWrap" style="display:none"><label for="custom">Durasi khusus (detik)</label><input id="custom" type="number" min="5" max="1800" value="420"></div>
+<main>
+
+<div class="brand">Studio Framework · Version 8.0</div>
+
+<h1>Cinematic Story Generator</h1>
+<p class="sub">
+Buat prompt produksi cerita sinematik berbasis riset faktual untuk Claude AI.
+</p>
+
+<section class="panel">
+
+  <div class="field">
+    <label for="topic">Judul atau topik cerita</label>
+    <input id="topic" type="text"
+    placeholder="Contoh: Pertempuran Stalingrad, ekspedisi bersejarah, atau peristiwa kriminal terdokumentasi">
+  </div>
+
+  <div class="grid">
+
+    <div class="field">
+      <label for="language">Bahasa naskah VO</label>
+      <select id="language">
+        <option>Bahasa Indonesia</option>
+        <option>English</option>
+        <option>Bahasa Melayu</option>
+        <option>日本語</option>
+        <option>Español</option>
+      </select>
     </div>
-    <div class="actions"><button class="btn primary" onclick="generate()">✦ Generate Prompt</button><span class="note">Prompt siap disalin ke Claude AI</span></div>
-  </section>
-  <section class="card output" id="output">
-    <div class="cardhead"><h2>Prompt siap digunakan</h2><span class="step">02 / OUTPUT</span></div>
-    <textarea id="prompt" readonly></textarea>
-    <div class="actions"><button class="btn primary" onclick="copyPrompt()">Salin prompt</button><span class="note" id="copyState">Salin lalu tempel ke Claude AI.</span></div>
-  </section>
-  <div class="foot"><span>STANDALONE HTML • TANPA API</span><span>Dashboard contoh — DNA film referensi digunakan sebagai arahan visual, bukan sumber fakta cerita.</span></div>
-</div>
+
+    <div class="field">
+      <label for="ratio">Aspect ratio</label>
+      <select id="ratio">
+        <option value="16:9">16:9 — YouTube landscape</option>
+        <option value="9:16">9:16 — Shorts / Reels</option>
+        <option value="1:1">1:1 — Square</option>
+        <option value="4:5">4:5 — Portrait</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="duration">Durasi target</label>
+      <select id="duration">
+        <option value="3 menit">3 menit</option>
+        <option value="5 menit" selected>5 menit</option>
+        <option value="8 menit">8 menit</option>
+        <option value="10 menit">10 menit</option>
+        <option value="15 menit">15 menit</option>
+        <option value="20 menit">20 menit</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="style">Mode penyajian</label>
+      <select id="style">
+        <option value="Dokumenter sinematik">Dokumenter sinematik</option>
+        <option value="Kisah sejarah">Kisah sejarah</option>
+        <option value="Kisah investigatif">Kisah investigatif</option>
+        <option value="Kisah tragedi">Kisah tragedi</option>
+        <option value="Kisah ekspedisi">Kisah ekspedisi</option>
+        <option value="Bebaskan sesuai topik">Bebaskan sesuai topik</option>
+      </select>
+    </div>
+
+  </div>
+
+  <div class="actions">
+    <button id="generate">Generate Prompt</button>
+    <button class="secondary" id="clear" type="button">Reset</button>
+  </div>
+
+  <p class="hint">
+    Prompt yang dihasilkan disalin ke Claude AI. Lampirkan video referensi di Claude jika ingin Claude membandingkan DNA visualnya secara langsung.
+  </p>
+
+  <div class="tag">Riset faktual</div>
+  <div class="tag">VO utuh</div>
+  <div class="tag">Maks. 10 detik/scene</div>
+  <div class="tag">Prompt copy per scene</div>
+  <div class="tag">Paket SEO di akhir</div>
+
+</section>
+
+<section class="panel preview" id="outputPanel">
+
+  <div class="actions" style="justify-content:space-between;margin-bottom:12px">
+    <strong>Prompt untuk Claude AI</strong>
+    <button class="secondary" id="copy">Salin Prompt</button>
+  </div>
+
+  <textarea id="promptOutput" spellcheck="false" readonly></textarea>
+
+  <div class="status" id="status" aria-live="polite"></div>
+
+</section>
+
+<footer>
+V8.0 · Prompt generator mandiri · Tidak membutuhkan API key
+</footer>
+
+</main>
+
 <script>
-const duration=document.getElementById('duration'),customWrap=document.getElementById('customWrap');
-duration.addEventListener('change',()=>customWrap.style.display=duration.value==='custom'?'block':'none');
-function generate(){
- const topic=document.getElementById('topic').value.trim();
- if(!topic){alert('Isi judul atau topik cerita terlebih dahulu.');return}
- const seconds=duration.value==='custom'?Number(document.getElementById('custom').value):Number(duration.value);
- if(!Number.isFinite(seconds)||seconds<5||seconds>1800){alert('Durasi harus 5–1800 detik.');return}
- const lang=document.getElementById('lang').value,ratio=document.getElementById('ratio').value;
- const prompt=`Bertindak sebagai peneliti, penulis naskah dokumenter, sutradara, dan perancang prompt video.\n\nTOPIK: ${topic}\nBAHASA VO: ${lang}\nDURASI TOTAL: ${seconds} detik\nRASIO: ${ratio}\n\nATURAN FAKTA WAJIB:\n1. Teliti topik menggunakan sumber nyata yang dapat diverifikasi sebelum menulis cerita. Utamakan sumber primer, arsip, museum, jurnal, buku akademik, dan media tepercaya.\n2. Sertakan daftar sumber dan tautan yang benar-benar digunakan. Jangan mengarang sumber, kutipan, dialog, tokoh, tanggal, lokasi, atau kejadian.\n3. Bedakan fakta terverifikasi dari bagian yang masih diperdebatkan. Jika bukti tidak cukup, nyatakan keterbatasannya; jangan isi kekosongan dengan fiksi.\n4. VO harus mengikuti isi dan emosi kisah nyata, bukan dipaksakan ke gaya narasi tertentu.\n\nDNA VISUAL REFERENSI (ARAHAN GAYA, BUKAN SUMBER FAKTA):\nFilm CGI 3D sinematik semi-realistis; pencahayaan natural dan atmosfer dramatis; material, kendaraan, lingkungan, dan karakter bertekstur detail; palet warna bumi, hijau zaitun, cokelat, dan metal kusam bila sesuai konteks; variasi wide shot, medium shot, close-up, POV, serta interior; kamera bergerak dengan bobot fisik yang meyakinkan; asap, debu, kabut, dan ledakan hanya bila relevan dengan fakta cerita. Pertahankan konsistensi karakter, kostum, properti, lokasi, arah cahaya, dan geografi adegan. Jangan memaksakan tank atau latar Perang Dunia II jika topik tidak berkaitan.\n\nSTRUKTUR PRODUKSI:\n- Buat naskah VO lengkap terlebih dahulu, lalu storyboard kronologis dari awal sampai akhir.\n- Setiap scene maksimal 10 detik; hitung jumlah scene agar durasi total mendekati ${seconds} detik.\n- Setiap scene wajib berisi timestamp/durasi, VO, instruksi frame, IMAGE PROMPT, dan VIDEO PROMPT.\n- VO tiap scene harus merupakan potongan verbatim dari naskah VO lengkap.\n- Scene 1: buat image sebagai START FRAME.\n- Scene 2 dan seterusnya: gunakan frame terakhir video scene sebelumnya sebagai START FRAME; buat image prompt scene aktif sebagai END FRAME bila generator mendukungnya. Jika tidak mendukung end frame, gunakan frame sebelumnya sebagai image/reference input dan jelaskan transisi gerakannya.\n- Berikan instruksi praktis untuk Flow AI atau alat image-to-video sejenis; jangan mengklaim fitur yang tidak tersedia.\n- Maksimal 6 scene per jawaban. Jika masih ada scene, berhenti setelah enam scene dan tulis: “KELOMPOK SELESAI — ketik LANJUT untuk scene berikutnya”. Saat menerima LANJUT, lanjutkan scene berikutnya tanpa mengulang naskah lengkap atau scene sebelumnya.\n- Setelah seluruh scene selesai, baru berikan paket SEO dan daftar sumber final.\n\nMulai dengan riset dan ringkasan fakta utama beserta sumbernya. Setelah itu berikan naskah VO lengkap dan enam scene pertama.`;
- document.getElementById('prompt').value=prompt;
- document.getElementById('output').style.display='block';
- document.getElementById('output').scrollIntoView({behavior:'smooth',block:'start'});
+const $ = id => document.getElementById(id);
+
+function buildPrompt(){
+
+  const topic = $('topic').value.trim();
+
+  if(!topic){
+    $('topic').focus();
+    $('status').textContent =
+      'Isi judul atau topik cerita terlebih dahulu.';
+    return;
+  }
+
+  const lang = $('language').value;
+  const ratio = $('ratio').value;
+  const duration = $('duration').value;
+  const style = $('style').value;
+
+  const p = `BERTINDAKLAH SEBAGAI:
+Peneliti dokumenter, penulis naskah voice-over, sutradara visual sinematik, dan perancang prompt gambar/video AI.
+
+TUGAS UTAMA
+
+Buat satu paket produksi video ${style.toLowerCase()} dengan topik: "${topic}".
+
+Bahasa VO: ${lang}.
+Aspect ratio: ${ratio}.
+Durasi target: ${duration}.
+
+Topik bebas dikembangkan menjadi alur cerita yang kuat, tetapi seluruh kejadian, tokoh, tanggal, lokasi, kutipan, sebab-akibat, dan detail sejarah wajib bersumber dari referensi yang dapat diverifikasi.
+
+Jangan mengarang fakta, adegan, dialog, motif, atau detail yang tidak didukung sumber.
+
+ATURAN RISET DAN KEBENARAN
+
+1. Lakukan riset terlebih dahulu menggunakan sumber nyata dan kredibel: arsip resmi, dokumen primer, museum, institusi akademik, buku atau penelitian bereputasi, media kredibel, atau kesaksian yang dapat ditelusuri.
+
+2. Cocokkan fakta penting dengan lebih dari satu sumber bila memungkinkan. Bedakan fakta terverifikasi, klaim yang diperdebatkan, dan hal yang belum diketahui.
+
+3. Jangan menciptakan URL, judul artikel, nama penulis, kutipan, atau referensi. Cantumkan tautan langsung yang benar-benar digunakan dan dapat dibuka.
+
+4. Jika sumber berbeda, jelaskan perbedaannya secara ringkas pada bagian SEO akhir. Jangan menyajikan dugaan sebagai kepastian.
+
+5. Jangan menciptakan percakapan dramatis seolah-olah kutipan asli. Narasi rekonstruksi boleh digunakan hanya untuk menyambungkan fakta, dan harus jelas tidak mengklaim sebagai catatan autentik.
+
+6. Jika tidak tersedia cukup sumber valid, nyatakan keterbatasan dan jangan memaksakan cerita.
+
+STRUKTUR OUTPUT — WAJIB IKUTI
+
+A. NASKAH VO
+
+- Tampilkan naskah VO lengkap terlebih dahulu.
+- Bagian ini hanya berisi kalimat yang akan dibacakan narator.
+- Jangan menambahkan penjelasan, catatan sutradara, label emosi, arahan visual, daftar sumber, atau komentar di dalam bagian VO.
+- Naskah harus mengalir sebagai satu cerita dengan pembuka kuat, konteks, perkembangan, klimaks, konsekuensi, dan penutup.
+- Gunakan bahasa yang alami, jelas, faktual, dan sesuai bobot peristiwa.
+- Jangan memaksakan dramatisasi berlebihan.
+- Hitung durasi realistis sesuai target.
+- Bagi menjadi unit adegan setelah naskah utuh selesai.
+- Setiap scene maksimal 10 detik.
+- Total durasi seluruh scene harus mendekati durasi target.
+- Satu tombol "Copy Full VO" harus tersedia pada dashboard HTML hasil akhir untuk menyalin seluruh naskah VO saja.
+
+B. SCENE-BY-SCENE
+
+Setelah VO, buat scene secara berurutan.
+
+Setiap scene maksimal 10 detik, dengan nomor scene, rentang waktu, dan kutipan VO yang persis sama dengan bagian naskah.
+
+Setiap scene wajib mempunyai:
+
+1. Kesesuaian fakta atau inti visual.
+2. IMAGE PROMPT — prompt gambar lengkap dan spesifik.
+3. VIDEO PROMPT — instruksi gerak kamera, gerak subjek, suasana, pencahayaan, dan transisi.
+
+Setiap IMAGE PROMPT dan VIDEO PROMPT wajib memiliki tombol copy masing-masing. Jangan gabungkan tombol keduanya.
+
+Visual harus menerjemahkan isi VO scene tersebut secara langsung. Jangan menampilkan kejadian yang tidak disebutkan atau tidak didukung fakta.
+
+Jaga kesinambungan antar-scene: lokasi, era, cuaca, waktu, properti, kostum, arah cahaya, palet warna, skala ruang, posisi subjek, dan arah gerak.
+
+Akhiri video prompt setiap scene dengan instruksi transisi yang menghubungkan komposisi akhir scene tersebut ke scene berikutnya.
+
+Hindari lompatan visual yang tidak disengaja.
+
+Jangan mengulang gambar generik yang tidak relevan hanya untuk mengisi durasi.
+
+C. PEDOMAN PRODUKSI VISUAL — BERLAKU UNTUK SEMUA SCENE
+
+1. Semua visual adalah rekonstruksi sinematik berbasis AI, bukan rekaman arsip asli. Jangan memberi kesan bahwa hasil AI adalah dokumentasi autentik.
+
+2. Untuk peristiwa kekerasan: tanpa gore, darah, luka terbuka, mutilasi, atau gambar eksplisit peluru mengenai manusia. Kekerasan disampaikan secara non-grafis melalui bayangan, siluet, suara yang disiratkan, reaksi, suasana, benda, ruang kosong, atau aftermath yang tidak eksplisit.
+
+3. Jangan menggambarkan korban, saksi, terdakwa, atau orang nyata secara recognizable. Gunakan siluet, tampak belakang, wide shot, wajah tidak fokus atau tertutup, atau komposisi yang tidak mengidentifikasi. Jangan mengarang wajah lalu mengklaimnya sebagai wajah asli.
+
+4. Hindari logo, insignia, lencana unit, nomor identitas, nama pada seragam, atau emblem palsu yang tampak seperti identitas resmi.
+
+5. Adegan penjara, serangan, penahanan, interogasi, atau tragedi harus atmosferik dan non-eksplisit; utamakan ruang, pencahayaan, objek, gestur, dan dampak emosional yang tidak grafis.
+
+6. Pertahankan DNA visual referensi yang telah diberikan atau ditelaah: cinematic semi-realistic 3D CGI, material dan lingkungan detail, pencahayaan natural-dramatis, palet warna sinematik konsisten, komposisi kuat, kamera terasa berbobot secara fisik, kedalaman ruang dan atmosfer realistis.
+
+Sesuaikan penerapan dengan topik. Jangan memaksakan tank, perang dunia, kendaraan, atau elemen referensi yang tidak relevan dengan cerita.
+
+7. Jangan mencoba mengakali atau menyamarkan konten untuk melewati filter keselamatan. Jika suatu adegan berisiko, ubah representasinya menjadi simbolik, non-grafis, dan tetap setia pada fakta.
+
+8. Buat lembar konsistensi visual singkat untuk elemen yang berulang: tokoh anonim, pakaian, lokasi, properti, pencahayaan, dan palet warna. Gunakan konsistensi itu di seluruh prompt.
+
+D. ALUR FRAME UNTUK FLOW AI
+
+- Scene 1: IMAGE PROMPT Scene 1 menjadi START FRAME.
+
+- Scene 2 dan seterusnya: gunakan frame terakhir hasil video scene sebelumnya sebagai START FRAME atau reference image untuk scene berikutnya.
+
+- Jika Flow AI menyediakan fitur end frame: IMAGE PROMPT scene berjalan dapat dipakai sebagai END FRAME; VIDEO PROMPT harus menjelaskan gerak halus dari start frame ke end frame.
+
+- Jika Flow AI tidak menyediakan end frame, jangan mengklaim fitur tersebut tersedia. Gunakan frame terakhir sebelumnya sebagai image atau reference input dan jelaskan gerak kamera atau subjek yang membawa komposisi menuju adegan berikutnya.
+
+- Pertahankan identitas visual dan kontinuitas. Jangan mengubah lokasi, cuaca, waktu, kostum, properti, arah cahaya, atau posisi subjek secara tiba-tiba tanpa alasan yang dinyatakan dalam VO.
+
+- Setiap video prompt harus menjelaskan gerak yang realistis dan transisi halus; hindari morphing, perubahan bentuk, flicker, perpindahan objek mendadak, atau gerakan kamera tidak masuk akal.
+
+E. FORMAT DASHBOARD HTML HASIL AKHIR
+
+- Keluarkan satu file atau artifact HTML responsif, sederhana, mudah dipakai, dan rapi. Jangan tulis penjelasan di luar HTML.
+- Dashboard berisi bagian Naskah VO, Scene-by-Scene, Pedoman Produksi Visual, dan Paket Full SEO & Deskripsi YouTube.
+- Pada Naskah VO: hanya teks VO dan satu tombol Copy Full VO.
+- Pada setiap scene: tombol Copy Image Prompt dan tombol Copy Video Prompt secara terpisah.
+- Tombol copy harus benar-benar berfungsi dan menyalin isi yang tepat, tanpa label tombol atau teks tambahan.
+- Jangan menampilkan bagian riset sebagai bab pengantar terpisah. Semua ringkasan riset dan daftar sumber masuk ke bagian terakhir: Paket Full SEO & Deskripsi YouTube.
+- Jangan menghilangkan scene, memotong naskah, atau mengganti prompt dengan placeholder.
+
+F. BATAS PANJANG OUTPUT
+
+- Jika seluruh hasil terlalu panjang untuk satu jawaban, keluarkan VO lengkap satu kali pada jawaban pertama, lalu maksimal 6 scene per jawaban.
+- Setelah maksimal 6 scene, berhenti dan tulis persis:
+"KELOMPOK SELESAI — ketik LANJUT untuk scene berikutnya"
+
+- Saat saya mengetik LANJUT, lanjutkan scene berikutnya tanpa mengulang VO atau scene yang sudah dibuat.
+- Ulangi sampai semua scene selesai.
+- Hanya setelah scene terakhir, tampilkan Paket Full SEO & Deskripsi YouTube.
+- Jangan mengeluarkan SEO lebih awal sebelum seluruh scene selesai.
+
+G. PAKET FULL SEO & DESKRIPSI YOUTUBE — BAGIAN TERAKHIR
+
+Masukkan seluruh elemen berikut:
+
+1. Tiga alternatif judul YouTube yang kuat, akurat, dan tidak menyesatkan.
+2. Deskripsi YouTube lengkap dengan ringkasan cerita, konteks, dan catatan bahwa visual merupakan rekonstruksi AI bila relevan.
+3. Ringkasan riset faktual: poin-poin fakta utama dan tingkat kepastian.
+4. Daftar sumber yang benar-benar digunakan, dengan nama penerbit atau lembaga, judul, tanggal bila tersedia, dan URL langsung yang valid.
+5. Catatan perbedaan antar-sumber, ketidakpastian, atau keterbatasan bukti.
+6. Chapter atau timestamp yang sesuai dengan durasi final.
+7. Tags dan hashtags yang relevan.
+8. Komentar pin yang mengundang diskusi secara bertanggung jawab.
+9. Thumbnail image prompt yang sesuai fakta dan tidak menyesatkan.
+10. Tombol copy terpisah untuk deskripsi YouTube, daftar sumber, dan seluruh paket SEO.
+
+KUALITAS AKHIR
+
+Prioritaskan akurasi di atas sensasi.
+
+Jaga agar VO, setiap gambar, setiap video, transisi, dan metadata membentuk satu kesatuan cerita.
+
+Jangan menambah detail visual yang menyatakan fakta baru tanpa sumber.
+
+Hasil akhir harus siap diedit dan diproduksi, bukan sekadar konsep.`;
+
+  $('promptOutput').value = p;
+  $('outputPanel').style.display = 'block';
+  $('status').textContent =
+    'Prompt siap. Salin lalu tempelkan ke Claude AI.';
+  $('outputPanel').scrollIntoView({
+    behavior:'smooth',
+    block:'start'
+  });
 }
-async function copyPrompt(){
- const el=document.getElementById('prompt');
- try{await navigator.clipboard.writeText(el.value);document.getElementById('copyState').textContent='Prompt berhasil disalin.'}
- catch(e){el.select();document.execCommand('copy');document.getElementById('copyState').textContent='Prompt disalin.'}
-}
+
+$('generate').addEventListener('click',buildPrompt);
+
+$('copy').addEventListener('click',async()=>{
+  const value = $('promptOutput').value;
+
+  try{
+    await navigator.clipboard.writeText(value);
+    $('status').textContent = 'Prompt berhasil disalin.';
+  }catch(e){
+    $('promptOutput').select();
+    document.execCommand('copy');
+    $('status').textContent = 'Prompt disalin.';
+  }
+});
+
+$('clear').addEventListener('click',()=>{
+  $('topic').value = '';
+  $('language').value = 'Bahasa Indonesia';
+  $('ratio').value = '16:9';
+  $('duration').value = '5 menit';
+  $('style').value = 'Dokumenter sinematik';
+  $('outputPanel').style.display = 'none';
+  $('status').textContent = '';
+});
 </script>
 </body>
 </html>
